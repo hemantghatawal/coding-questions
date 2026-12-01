@@ -6,12 +6,8 @@ var countGoodSubstrings = function (s) {
   if (s.length < 3) return 0;
   let countGS = 0;
   for (let i = 2; i < s.length; i++) {
-    if (s[i - 2] !== s[i - 1]) {
-      if (s[i - 2] !== s[i]) {
-        if (s[i - 1] !== s[i]) {
-          countGS++;
-        }
-      }
+    if (s[i - 2] !== s[i - 1] && s[i - 2] !== s[i] && s[i - 1] !== s[i]) {
+      countGS++;
     }
   }
 

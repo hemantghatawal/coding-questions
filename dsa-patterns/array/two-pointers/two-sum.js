@@ -1,23 +1,20 @@
+// https://leetcode.com/problems/two-sum/description/
 /**
  * @param {number[]} numbers
  * @param {number} target
  * @return {number[]}
  */
-var twoSum = function(numbers, target) {
-    
-    let left = 0
-    let right = numbers.length - 1;
+var twoSum = function (numbers, target) {
+  const map = new Map();
 
-    while(true){
-        if((numbers[left] + numbers[right]) < target){
-            left += 1;
-        } else if ((numbers[left] + numbers[right]) > target){
-            right -= 1;
-        } else {
-            // (numbers[left] + numbers[right]) == target
-            return [left+1, right+1]
-        }
+  for (let i = 0; i < numbers.length; i++) {
+    const remaining = target - numbers[i];
+
+    if (map.has(remaining)) {
+      return [map.get(remaining), i];
     }
+    map.set(numbers[i], i);
+  }
 };
 
-console.log(twoSum([-1,0], -1))
+console.log(twoSum([3, 2, 4], 6));
