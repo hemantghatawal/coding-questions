@@ -7,25 +7,17 @@
 var removeElement = function (nums, val) {
   let left = 0;
   let right = nums.length - 1;
-  let count = 0
 
-  while (left !== right) {
-    while (nums[right] === val) {
-      right--;
-      count++
-    }
-
+  while (left <= right) {
     if (nums[left] === val) {
-        count++
-        console.log(val, count)
       nums[left] = nums[right];
-      nums[right] = val;
       right--;
+    } else {
+      left++;
     }
-    left++;
   }
 
-  return nums.slice(0, nums.length - count);
+  return left;
 };
 
 // var removeElement2 = function(nums, val){
