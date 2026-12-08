@@ -5,22 +5,19 @@
  * @return {number}
  */
 var strStr = function (haystack, needle) {
-  for (let i = 0; i < haystack.length; i++) {
-    let count = 0;
-    for (let j = 0; j < needle.length; j++) {
-      if (needle[j] === haystack[i + j]) {
-        count++;
-        console.log(haystack[i + j]);
-        console.log(count);
-        if (count === needle.length) {
-          return i;
-        }
-      } else {
+  for (let i = 0; i <= haystack.length - needle.length; i++) {
+    let j = 0;
+    while (j < needle.length) {
+      if (needle[j] !== haystack[i + j]) {
         break;
       }
+      j++;
+    }
+    if (j === needle.length) {
+      return i;
     }
   }
   return -1;
 };
 
-console.log(strStr("leetcode", "cc"));
+console.log(strStr("leetcode", "de"));
