@@ -4,23 +4,17 @@
  * @return {number}
  */
 var findMaxLength = function (nums) {
-  let hashMap = {};
+  const hashMap = new Map([[0, -1]]);
   let sum = 0;
   let maxLength = 0;
+
   for (let i = 0; i < nums.length; i++) {
     sum += nums[i] === 0 ? -1 : 1;
-
-    if (sum === 0) {
-      maxLength = i + 1;
-    }
-    console.log("He =>", sum, hashMap[sum], hashMap)
-    if (hashMap[sum] !== undefined) {
-      console.log("===>", i - hashMap[sum]);
-      maxLength = Math.max(i - hashMap[sum], maxLength);
+    if (hashMap.has(sum)) {
+      maxLength = Math.max(i - hashMap.get(sum), maxLength);
     } else {
-      hashMap[sum] = i;
+      hashMap.set(sum, i);
     }
-
   }
 
   return maxLength;
