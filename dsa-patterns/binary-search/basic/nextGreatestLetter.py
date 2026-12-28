@@ -5,13 +5,6 @@ class Solution:
         right = len(letters) - 1
         gt = letters[0]
 
-        if target >= letters[right]: 
-            return letters[0]
-
-        if target < letters[left]:
-            return letters[0]
-    
-
         while(left <= right):
             mid = (right + left) // 2
                 
