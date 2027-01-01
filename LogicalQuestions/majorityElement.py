@@ -3,15 +3,20 @@ class Solution:
         n = len(nums)
         map = {}
 
-        if n == 1: return nums[0]
-
         for i in nums:
             if i in map:
                 map[i] += 1
-                if map[i] > (n/2):
-                    return i
             else:
                 map[i] = 1
+        
+        # print(map)
+        res = []
+        for i in map:
+            if map[i] > n // 3:
+                res.append(i)
+            # print(res)
+
+        return res
 
 
 solMajorityElement = Solution()
