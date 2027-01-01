@@ -5,11 +5,9 @@ class Solution:
         stair = 0
         while(coins >= 0):
             coins = coins - stair
-            print(coins, stair)
-            if coins < 0:
-                return stair - 1
-
             stair += 1
+            
+        return stair - 1
 
 
 
